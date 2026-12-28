@@ -1,0 +1,8 @@
+__pycache__
+*.pyc
+.env
+.env.*
+!.env.production.example
+tests
+test_reports
+.pytest_cache

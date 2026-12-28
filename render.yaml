@@ -1,0 +1,41 @@
+services:
+  - type: web
+    name: rceva911-api
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.prod.txt
+    startCommand: uvicorn server:app --host 0.0.0.0 --port $PORT --proxy-headers --forwarded-allow-ips "*"
+    healthCheckPath: /api/
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.9
+      - key: MONGO_URL
+        sync: false
+      - key: DB_NAME
+        value: rceva911
+      - key: CORS_ORIGINS
+        value: https://rc.eva911.com
+      - key: APP_URL
+        value: https://rc.eva911.com
+      - key: SUPER_ADMIN_EMAILS
+        value: rceva911@gmail.com
+      - key: SUPER_ADMIN_INITIAL_PASSWORD
+        sync: false
+      - key: STORAGE_BACKEND
+        value: gridfs
+      - key: COOKIE_SAMESITE
+        value: lax
+      - key: EMAIL_PROVIDER
+        value: smtp
+      - key: SMTP_HOST
+        value: smtp-relay.brevo.com
+      - key: SMTP_PORT
+        value: "587"
+      - key: SMTP_USER
+        sync: false
+      - key: SMTP_PASSWORD
+        sync: false
+      - key: SMTP_FROM
+        sync: false
+      - key: AI_PROVIDER
+        value: none
